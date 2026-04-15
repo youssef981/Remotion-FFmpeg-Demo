@@ -54,3 +54,6 @@ node pipeline.mjs
 - Integrates an audio track from `./assets/audio.mp3` (if present).
 - Burns a text overlay watermark.
 - Outputs the finalized video to `./out/final.mp4`.
+
+## Notes
+- **AI Video Generation:** I initially tried to use Claude for the generation of these compositions, but the API requires a paid tier. The Claude skills for Remotion were already available and applied within this project setup.
