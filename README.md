@@ -1,54 +1,56 @@
-# Remotion video
+# remotion FFmpeg demo
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Welcome to the **remotion FFmpeg demo**! This project utilizes [Remotion](https://www.remotion.dev/) to create programmable videos using React and interacts with `FFmpeg` to stitch pieces together into a finalized video production. The pipeline dynamically renders multiple composition scenes (Intro, Skills, Outro), concatenates them, adds background audio, and burns a text overlay (e.g., author's name).
 
-Welcome to your Remotion project!
+## Project Details
+This project demonstrates:
+- Building scenes (`Intro`, `Skills`, `Outro`) visually in React using Remotion.
+- Using a custom Node.js script (`pipeline.mjs`) to automate the Remotion rendering and `FFmpeg` post-processing.
+- Incorporating video features such as clip concatenation, adding an audio track, and applying a watermark text overlay using pure CLI commands.
 
-## Commands
+## Prerequisites & Node Setup
 
-**Install Dependencies**
+Before you start, ensure you have Node.js and `pnpm` installed. We recommend using `nvm` (Node Version Manager) to manage your Node versions.
 
-```console
-npm i
+### In case of an incompatible version
+If you encounter version issues when running the project, switch to Node version 20:
+```bash
+nvm use 20
+```
+*(If you do not have Node 20 installed, run `nvm install 20` prior to using it).*
+
+## Setup Instructions
+
+If you just pulled the repository or want a clean start, you might need to remove old/corrupted modules:
+
+1. **Clean previous installs**
+   ```bash
+   rm -rf node_modules pnpm-lock.yaml
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+## Running the Project
+
+### 1. Start the Remotion Studio Preview
+To visually edit and preview the React code (Remotion scenes):
+```bash
+pnpm exec remotion studio
+```
+This opens the Remotion Studio in your browser where you can see the unrendered components live.
+
+### 2. Run the Custom Render Pipeline
+To generate the final glued-together video using Remotion and FFmpeg, run the included pipeline script:
+```bash
+node pipeline.mjs
 ```
 
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+**What the pipeline does:**
+- Renders the individual React components (`Intro`, `Skills`, `Outro`) into `.mp4` files using the Remotion CLI.
+- Concatenates the clips sequentially using `FFmpeg`.
+- Integrates an audio track from `./assets/audio.mp3` (if present).
+- Burns a text overlay watermark.
+- Outputs the finalized video to `./out/final.mp4`.
