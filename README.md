@@ -72,3 +72,5 @@ node pipeline.mjs
 - **AI Video Generation:** I initially tried to use Claude for the generation of these compositions, but the API requires a paid tier. The Claude skills for Remotion were already available and applied within this project setup.
 
 some edits that are not redy to commmit (hol my beer)
+
+this is to merge in main
